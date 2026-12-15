@@ -10,7 +10,7 @@ static class CommandLineTests
         string Assets(string? _){assetCalls++;return AppContext.BaseDirectory;}
         int Call(params string[] args){output.GetStringBuilder().Clear();errors.GetStringBuilder().Clear();return CommandLine.Run(args,Assets,output,errors).GetAwaiter().GetResult();}
         check(Call("--help")==0&&output.ToString().Contains("ai run")&&assetCalls==0,"CLI help avoids resource initialization");
-        check(Call("--version")==0&&output.ToString().Trim()=="0.4.0"&&assetCalls==0,"CLI version uses assembly version");
+        check(Call("--version")==0&&output.ToString().Trim()=="0.4.1"&&assetCalls==0,"CLI version uses assembly version");
         check(Call("unknown")==2&&assetCalls==0,"unknown CLI command fails before IO");
         check(Call("create","--source","missing")==2&&assetCalls==0,"missing required options fail before IO");
         check(Call("inspect","--source","a","--source","b")==2,"CLI rejects duplicate options");

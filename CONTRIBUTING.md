@@ -6,4 +6,4 @@ Keep resource handling in src/Core, desktop integration in src/App, the workbenc
 
 Submit focused changes with reproducible synthetic inputs. Exclude proprietary assets, personal data, credentials, generated workspaces and machine-specific paths. Dependency changes must include version pins, source URLs, SHA-256 hashes and notices.
 
-Original contributions use the root MIT license. Adaptations of the AI and update components retain their upstream MIT NON-AI terms; see THIRD_PARTY.md.
+Project contributions use the root MIT license. Preserve the notices of any third-party components; see THIRD_PARTY.md.

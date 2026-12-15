@@ -37,6 +37,6 @@ Static extraction produces candidates. Runtime-generated strings, custom drawing
 
 ## License and contact
 
-Original code uses [MIT](LICENSE); the adapted AI and update components retain [MIT NON-AI](licenses/UE-AI-LICENSE.txt) restrictions, which are not standard MIT. See THIRD_PARTY.md for component scope.
+Project code is licensed under [MIT](LICENSE). Third-party components retain their own copyrights and licenses; see [Third-party notices](THIRD_PARTY.md).
 
 Bistarso Localization Team · [Discord](https://discord.gg/2cWbAahVsn) · QQ: 1080203709 · [Bilibili](https://space.bilibili.com/261836236)

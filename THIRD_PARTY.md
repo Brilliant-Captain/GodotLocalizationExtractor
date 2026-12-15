@@ -1,6 +1,6 @@
 # 第三方组件与来源
 
-本项目原创代码采用 MIT；移植的 AI 模块保留其来源许可。下面组件不因随工具分发而改变许可。
+本项目代码采用 MIT。下面组件保留各自的版权和许可。
 
 | 组件 | 用途 | 版本／来源 | 许可 |
 |---|---|---|---|
@@ -29,10 +29,10 @@ KeyDot 1.1.0（https://github.com/Titoot/KeyDot），MIT，Copyright (c) 2025 Ti
 
 ## AI 翻译模块
 
-AI 请求、任务、术语、配置界面以及版本更新组件移植自 UELocalizationExtractor，已适配 Godot 词表、格式标记和回填。来源许可 MIT NON-AI（含用途限制，非标准 MIT）保留于 licenses/UE-AI-LICENSE.txt。发布包不包含用户配置或凭据。
+AI 请求、任务、术语、配置界面和版本更新功能复用了毕星索汉化组在 UELocalizationExtractor 中独立开发的模块，并适配 Godot 词表、格式标记和回填。这些团队代码采用本项目的 MIT 许可。发布包不包含用户配置或凭据。
 
 React、React DOM、Radix UI、lucide-react、clsx、class-variance-authority 与 tailwind-merge 用于独立 AI 界面。依赖版本锁定于 tools/ai-ui/package-lock.json，随包声明位于 licenses/AI/。界面使用系统字体。
 
 Microsoft.Data.Sqlite 9.0.0、Microsoft.Data.Sqlite.Core 9.0.0、System.Security.Cryptography.ProtectedData 9.0.0：MIT，.NET Foundation and contributors。SQLitePCLRaw：Apache-2.0；SQLite 引擎：公共领域。
 
-The original workbench is MIT licensed. AI and update components adapted from UELocalizationExtractor retain the MIT NON-AI terms in licenses/UE-AI-LICENSE.txt. Other dependencies keep their own notices.
+Project code, including the AI and update modules independently developed by Bistarso Localization Team for UELocalizationExtractor and adapted here, is MIT licensed. Third-party dependencies retain their own notices.

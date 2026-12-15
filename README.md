@@ -37,6 +37,6 @@
 
 ## 许可与联系
 
-原创代码采用 [MIT](LICENSE)；移植的 AI 与更新组件保留 [MIT NON-AI](licenses/UE-AI-LICENSE.txt) 用途限制，该许可不等同于标准 MIT。各组件范围见 THIRD_PARTY.md。
+本项目代码采用 [MIT](LICENSE)。第三方组件保留各自的版权和许可，详见 [第三方声明](THIRD_PARTY.md)。
 
 Bistarso Localization Team · [Discord](https://discord.gg/2cWbAahVsn) · QQ: 1080203709 · [Bilibili](https://space.bilibili.com/261836236)
