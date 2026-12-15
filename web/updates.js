@@ -1,0 +1,15 @@
+"use strict";
+let applicationUpdate={status:'idle',release:null,received:0,total:0};
+function updatePanel(){
+ const u=applicationUpdate,r=u.release,t=(zh,en)=>phrase(zh,en),busy=u.status==='checking'||u.status==='downloading';
+ const statuses={idle:t('可手动检查，后台每 6 小时检查一次。','Check manually, or let the background check every 6 hours.'),checking:t('正在检查更新…','Checking for updates…'),current:t('当前已是最新正式版。','You have the latest stable version.'),available:t('发现新版本：','New version: ')+(r?.version||''),downloaded:t('下载并校验完成：','Download verified: ')+(u.path||''),cancelled:t('下载已取消。','Download cancelled.'),skipped:t('已跳过此版本。','This version was skipped.'),error:u.text||t('暂时未能检查更新。','The update check did not finish.'),downloadError:u.text||t('下载未完成，请重试。','Download did not finish. Please retry.')};
+ const button=(action,label)=>'<button type="button" data-update="'+action+'" '+(busy&&action!=='cancel'&&action!=='github'?'disabled':'')+'>'+label+'</button>';
+ return '<section id="application-update-panel" class="update-panel"><h3>'+t('软件更新','Application updates')+'</h3><p role="status">'+esc(I18n.text(statuses[u.status]||t('正在下载…','Downloading…')))+'</p>'+(u.status==='downloading'?'<progress max="'+(u.total||1)+'" value="'+(u.received||0)+'"></progress><p>'+Math.floor((u.received||0)/(u.total||1)*100)+'%</p>':'')+(r&&u.status!=='current'&&u.status!=='checking'?'<p>'+esc(r.fileName)+' · '+(r.bytes/1048576).toFixed(1)+' MiB</p><details><summary>'+t('版本说明','Release notes')+'</summary><pre>'+esc(r.notes)+'</pre></details>':'')+'<p>'+t('下载后的新 EXE 可直接运行。下载内容通过 SHA-256 校验；工程与模型配置独立保存。','Run the downloaded EXE directly. Downloads are verified with SHA-256; projects and model settings are stored separately.')+'</p><div class="about-actions">'+button('check',t('检查更新','Check for updates'))+button('github',t('版本发布页','Releases'))+(u.status==='downloading'?button('cancel',t('取消下载','Cancel download')):u.status==='downloaded'?button('folder',t('打开下载目录','Open download folder')):r&&['available','downloadError','cancelled'].includes(u.status)?button('download',t('下载更新','Download update'))+button('skip',t('跳过此版本','Skip this version')):'')+'</div></section>';
+}
+function bindUpdateControls(){document.querySelectorAll('[data-update]').forEach(button=>button.onclick=()=>rpc('application-update',{action:button.dataset.update}).catch(error=>receiveUpdate({type:'updateState',status:'error',text:error.message})));}
+function receiveUpdate(message){
+ if(message.type==='updateProgress')applicationUpdate={...applicationUpdate,received:message.received,total:message.total};
+ else applicationUpdate={...message,release:message.release??applicationUpdate.release,received:0,total:message.release?.bytes||0};
+ const panel=document.getElementById('application-update-panel');if(panel){panel.outerHTML=updatePanel();bindUpdateControls();}
+ const about=document.getElementById('about-button');if(about){about.classList.toggle('update-available',applicationUpdate.status==='available');about.title=applicationUpdate.status==='available'?phrase('有新版本可用','An update is available'):'';}
+}

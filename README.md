@@ -1,0 +1,42 @@
+<h1 align="center">Godot本地化提取器</h1>
+
+<p align="center"><a href="README.en.md">English</a> · <a href="docs/index.zh-CN.md">操作说明</a> · <a href="https://github.com/Brilliant-Captain/GodotLocalizationExtractor/releases/latest">下载 Windows 单 EXE</a> · <a href="https://discord.gg/2cWbAahVsn">Discord</a></p>
+
+<p align="center">适用于 Windows x64 的 Godot 本地化工具，支持文本提取、AI 翻译、术语管理、图片与字体处理，以及本地化补丁打包。<br />维护：毕星索汉化组 / Bistarso Localization Team。</p>
+
+<p align="center"><a href="https://github.com/Brilliant-Captain/GodotLocalizationExtractor/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Brilliant-Captain/GodotLocalizationExtractor/total?style=plastic" /></a> <a href="https://github.com/Brilliant-Captain/GodotLocalizationExtractor/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Brilliant-Captain/GodotLocalizationExtractor?style=plastic&amp;color=orange" /></a> <a href="https://github.com/Brilliant-Captain/GodotLocalizationExtractor/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Brilliant-Captain/GodotLocalizationExtractor?style=plastic" /></a> <img alt="Windows x64" src="https://img.shields.io/badge/platform-Windows_x64-0078D4?style=plastic" /></p>
+
+## 下载与启动
+
+1. 从 [Releases](https://github.com/Brilliant-Captain/GodotLocalizationExtractor/releases/latest) 下载 **GodotLocalizationExtractor.exe**。
+2. 双击打开图形界面；同一个 EXE 也支持命令行。
+3. 图形界面需要 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
+
+程序内置 .NET、GDRE、KeyDot 和界面，运行时按需释放组件到本机缓存。日常使用无需安装 SDK、Node.js 或 Godot 编辑器。资源处理可离线进行；AI 功能使用自行配置的模型服务。关于窗口提供开源地址、版本检查和通过 SHA-256 校验的更新下载。
+
+## 按任务使用
+
+| 任务 | 说明 |
+| --- | --- |
+| 识别资源、提取编辑、生成补丁 | [操作指南](docs/guide.zh-CN.md) |
+| 模型配置、翻译审校、术语与用量 | [AI](docs/ai-translation.md) |
+| CSV、筛选与旧译文复用 | [文本](docs/text-workflow.md) |
+| 图片与图层 | [图片](docs/images.md) |
+| 资源密钥与补丁保护 | [资源](docs/encrypted-resources.md) |
+| 脚本与批处理 | [CLI](docs/cli.zh-CN.md) |
+
+先在源目录之外创建工程。文本页筛选词条后送入 AI，配置模型、少量试译、采用候选，再回填工作台。文件与文件夹路径框支持拖放。翻译流程保护 BBCode、占位符、换行和首尾空格。
+
+静态提取产生候选词条；运行时拼接、自绘界面和原生扩展中的文本可能需要额外处理。请检查词条用途及补丁最终显示效果。
+
+## 文档与构建
+
+- [文档目录](docs/index.zh-CN.md) · [CLI](docs/cli.zh-CN.md)
+- [从源码构建](docs/build.zh-CN.md) · [Contributing](CONTRIBUTING.md)
+- [第三方组件](THIRD_PARTY.md)
+
+## 许可与联系
+
+原创代码采用 [MIT](LICENSE)；移植的 AI 与更新组件保留 [MIT NON-AI](licenses/UE-AI-LICENSE.txt) 用途限制，该许可不等同于标准 MIT。各组件范围见 THIRD_PARTY.md。
+
+Bistarso Localization Team · [Discord](https://discord.gg/2cWbAahVsn) · QQ: 1080203709 · [Bilibili](https://space.bilibili.com/261836236)

@@ -1,0 +1,21 @@
+{
+  "gdre": {
+    "version": "2.7.4",
+    "url": "https://github.com/GDRETools/gdsdecomp/releases/download/v2.7.4/GDRE_tools-v2.7.4-windows.zip",
+    "archiveSha256": "af24c563eee501effb194d83595de64696c32547b2246034dbfb891a24bfa0ad",
+    "files": {
+      "gdre_tools.exe": "dbcda88ded28b4c9cd0252ba5a4e9af416f91766d9067ca930876e7d4e07215a",
+      "gdre_tools.pck": "150c5f4d585e88d113d71c3e479cc1cf8c56d563a03ac36dd011204558609150",
+      "GodotMonoDecompNativeAOT.dll": "9e5325bdb219331048b3ae7a6fc7e4737e00157383095d73f141bf4ecfb2c54d"
+    }
+  },
+  "keydot": {
+    "version": "1.1.0",
+    "commit": "a00df6bd6752982670cbe9e8e3a9a77a2e9b2c3b",
+    "url": "https://github.com/Titoot/KeyDot/releases/download/v1.1.0/keydot.exe",
+    "sha256": "21294d4d6a6becf36e41049184406c3d7312b148d479a7571f4c66e1a1e48ac3",
+    "files": {
+      "keydot.exe": "21294d4d6a6becf36e41049184406c3d7312b148d479a7571f4c66e1a1e48ac3"
+    }
+  }
+}

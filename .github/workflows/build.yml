@@ -1,0 +1,33 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tools/ai-ui/package-lock.json
+      - name: Build AI interface
+        shell: pwsh
+        run: ./tools/build-ai-ui.ps1
+      - name: Build single EXE
+        shell: pwsh
+        run: ./tools/build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GodotLocalizationExtractor-win-x64
+          path: |
+            release/v*/GodotLocalizationExtractor.exe
+            release/*.sha256
