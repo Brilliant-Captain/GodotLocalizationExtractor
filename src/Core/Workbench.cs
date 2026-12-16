@@ -94,6 +94,12 @@ public sealed class Workbench(string assets)
             {
                 var p=Required();var original=Get(a,"original");var term=p.Terms.FirstOrDefault(t=>t.Original==original)??throw new InvalidDataException("词条不存在。");term.Translation=Get(a,"translation");p.Save();return new {issues=TextExtractor.Issues(term),translated=p.Terms.Count(t=>!t.Obsolete&&t.Translation.Length>0)};
             }
+            case "import-all":
+            {
+                var result=TranslationImport.Apply(Required(),Get(a,"path"),a.TryGetProperty("clearEmpty",out var clearEmpty)&&clearEmpty.GetBoolean(),Get(a,"encoding","auto"),Get(a,"delimiter","auto"));
+                var summary=JsonSerializer.SerializeToElement(result,Files.Json).GetProperty("report");
+                Log($"整表译文导入完成：更新 {summary.GetProperty("updated").GetInt32()} 条，读取编码 {summary.GetProperty("encoding").GetString()}。");return result;
+            }
             case "import":
             {
                 var p=Required();var incoming=TextExchange.Read(Get(a,"path"));var map=p.Terms.ToDictionary(t=>t.Original,StringComparer.Ordinal);int updated=0,added=0;

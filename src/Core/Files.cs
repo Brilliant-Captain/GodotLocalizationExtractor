@@ -9,11 +9,11 @@ public static class Files
 {
     public static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true, PropertyNameCaseInsensitive = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
     public static string Hash(string path) { using var stream = File.OpenRead(path); return Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant(); }
-    public static void Write(string path, string text)
+    public static void Write(string path, string text, Encoding? encoding = null)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         var tmp = path + ".tmp-" + Guid.NewGuid().ToString("N");
-        try { File.WriteAllText(tmp, text, new UTF8Encoding(false)); File.Move(tmp, path, true); }
+        try { File.WriteAllText(tmp, text, encoding ?? new UTF8Encoding(false)); File.Move(tmp, path, true); }
         finally { if (File.Exists(tmp)) File.Delete(tmp); }
     }
     public static void Save<T>(string path, T value) => Write(path, JsonSerializer.Serialize(value, Json));

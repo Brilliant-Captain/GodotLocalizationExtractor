@@ -10,12 +10,14 @@ $tool = '.\GodotLocalizationExtractor.exe'
 & $tool create --source '.\sample\project.godot' --workspace '.\workspace'
 & $tool extract --project '.\workspace'
 & $tool export --project '.\workspace' --output '.\translations.csv'
-& $tool import --project '.\workspace' --input '.\translations.csv'
+& $tool import-all --project '.\workspace' --input '.\translations.csv'
 & $tool configure --project '.\workspace' --target-locale zh_CN --font '.\font.ttf'
 & $tool build --project '.\workspace' --output '.\patch'
 ```
 
 `--project` 接受工程目录或 project.gloc.json。含空格路径加引号。`status` 查看状态，`font` 检查字体，`scan-images` 扫描图片，`validate` 检查工程。`--full-json` 输出完整工程；标准输出为 JSON，进度与错误写入标准错误。退出码：0 成功、1 操作错误、2 参数错误、130 取消。Ctrl+C 取消当前任务。
+
+`import-all` 按原文匹配整个工程，只回填已有有效词条的译文，自动备份。默认跳过空译文；`--clear-empty` 可清空相应旧译文。可指定 `--encoding auto|utf-8|utf-16le|utf-16be|gb18030|windows-1252` 和 `--delimiter auto|comma|semicolon|tab`。结果包含更新及跳过数量、实际编码和分隔符。原有 `import` 仍用于导入并追加词表。
 
 ## AI
 

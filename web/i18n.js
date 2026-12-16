@@ -119,6 +119,7 @@ const I18n = (() => {
  let reverseCatalog=null,prefixesEn=null,prefixesZh=null;
  function text(value,target=language){
   if(typeof value!=='string'||!value)return value;
+  const diagnostic=value.match(/^(CSV .+?|所选编码[^\r\n]*?) \/ ([A-Z][\s\S]*)$/);if(diagnostic&&/[一-鿿]/.test(diagnostic[1]))return target==='en'?diagnostic[2]:diagnostic[1];
   const trim=value.trim();
   if(!reverseCatalog){reverseCatalog=Object.fromEntries(Object.entries(catalog).map(([zh,en])=>[en.trim(),zh]));prefixesEn=Object.keys(catalog).filter(k=>/[:：]\s*$/.test(k)).sort((a,b)=>b.length-a.length);prefixesZh=Object.keys(reverseCatalog).filter(k=>/[:：]\s*$/.test(k)).sort((a,b)=>b.length-a.length);}
   const dictionary=target==='en'?catalog:reverseCatalog;let translated=dictionary[trim];

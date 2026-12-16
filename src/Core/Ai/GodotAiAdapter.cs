@@ -15,7 +15,7 @@ internal record TextEntry(int Id,string Namespace,string Key,string Text,string 
 internal sealed class AiSourceDocument {internal List<TextEntry> Entries {get;}=[];}
 internal static class CsvRecords
 {
-    internal static IEnumerable<string[]> Read(string path)=>TextExchange.Parse(File.ReadAllText(path).TrimStart('\uFEFF')).Select(r=>r.ToArray());
+    internal static IEnumerable<string[]> Read(string path)=>TextExchange.ReadCsv(path).Rows.Select(r=>r.ToArray());
 }
 internal static class AiStructuredCsv
 {

@@ -10,6 +10,6 @@
 ./tools/build.ps1 -SkipBootstrap
 ```
 
-输出： `release/v0.4.1/GodotLocalizationExtractor.exe`.
+输出： `release/v0.4.2/GodotLocalizationExtractor.exe`.
 
 依赖版本与哈希固定在 dependencies.lock.json 和 tools/ai-ui/package-lock.json。发行版内置运行时、界面、脚本和许可声明，使用系统安装的 WebView2。

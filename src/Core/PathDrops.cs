@@ -61,7 +61,6 @@ public static class PathDrops
         {
             if (directory) path = OneFile(f => (f.EndsWith(".json", StringComparison.OrdinalIgnoreCase) || f.EndsWith(".csv", StringComparison.OrdinalIgnoreCase)) && !f.EndsWith(".gloc.json", StringComparison.OrdinalIgnoreCase));
             if (!(path.EndsWith(".json", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".csv", StringComparison.OrdinalIgnoreCase)) || path.EndsWith(".gloc.json", StringComparison.OrdinalIgnoreCase)) throw new IOException("请拖入 JSON 或 CSV 翻译词表。");
-            TextExchange.Read(path);
             return new("dictionary", path);
         }
         if (target == "project")

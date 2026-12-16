@@ -16,7 +16,7 @@ async function applyDrop(result){
    state.requiresNewProject=!!state.project&&state.project.source.toLowerCase()!==result.inspection.source.toLowerCase();state.page='extract';break;
   case 'workspace':state.form.workspace=path;state.page='extract';break;
   case 'project':state.project=await rpc('open',{path});syncProjectInput();state.requiresNewProject=false;state.selected=null;state.fontResult=null;state.validation=null;state.lastBuild=null;state.page='home';break;
-  case 'dictionary':if(!state.project)throw Error('请先创建或打开工程。');state.project=await rpc('import',{path});state.selected=null;state.page='texts';break;
+  case 'dictionary':await importAllText(path);state.page='texts';break;
   case 'font':case 'gameExe':case 'output':
    if(!state.project)throw Error('请先创建或打开工程。');state.project=await rpc('configure',{[result.target]:path});
    if(result.target==='font'){state.fontResult=null;state.page='font';}else state.page='build';break;
@@ -45,7 +45,7 @@ async function applyDrop(result){
 })();
 
 function bindPathDrops(){
- const targets={open:'project','source-folder':'source',import:'dictionary','maint-browse':'migration','image-import':selectedImage()?.isHdr?'image-hdr':'image','image-export':'image-output',export:'export','export-csv':'export-csv','maint-export':'changes'};
+ const targets={open:'project','source-folder':'source',import:'dictionary','import-all':'dictionary','maint-browse':'migration','image-import':selectedImage()?.isHdr?'image-hdr':'image','image-export':'image-output',export:'export','export-csv':'export-csv','maint-export':'changes'};
  for(const [action,target] of Object.entries(targets))document.querySelectorAll('[data-action="'+action+'"]').forEach(el=>el.dataset.dropTarget=target);
  document.querySelectorAll('[data-pick]').forEach(el=>el.dataset.dropTarget=el.dataset.pick);
 }

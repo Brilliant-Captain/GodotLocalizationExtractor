@@ -24,14 +24,14 @@ public static class CommandLine
             {
                 string name=args[i];if(!name.StartsWith("--",StringComparison.Ordinal)||name.Length<3)throw new ArgumentException("Unexpected argument: "+name);
                 if(options.ContainsKey(name))throw new ArgumentException("Duplicate option: "+name);
-                if(name is "--resume" or "--full-json" or "--draft")options[name]="true";
+                if(name is "--resume" or "--full-json" or "--draft" or "--clear-empty")options[name]="true";
                 else {if(i+1>=args.Length||args[i+1].StartsWith("--",StringComparison.Ordinal))throw new ArgumentException("Missing value: "+name);options[name]=args[++i];}
             }
             string allowed=command switch
             {
                 "inspect"=>"source key-exe key", "create"=>"source workspace name key-exe key",
                 "extract" or "status" or "validate" or "scan-images"=>"project",
-                "import"=>"project input", "export"=>"project output",
+                "import"=>"project input", "import-all"=>"project input encoding delimiter clear-empty", "export"=>"project output",
                 "configure"=>"project font font-size target-locale source-locale game-exe output mod-id mod-protection",
                 "build"=>"project output", "font"=>"project font", "request"=>"file", "ai-request"=>"file",
                 "ai"=>sub switch {"create"=>"input workspace background rules", "status" or "accept"=>"project", "run"=>"project limit scope resume", "export"=>"project draft", "request"=>"file",_=>throw new ArgumentException("Unknown AI command: "+sub)},
@@ -76,7 +76,7 @@ public static class CommandLine
             // Validate required arguments before unpacking components or creating an engine.
             if(command is "inspect" or "create")Required("source");
             if(command=="create")Required("workspace");
-            if(command is "import")Required("input");
+            if(command is "import" or "import-all")Required("input");
             if(command is "export")Required("output");
             if(command=="request")Required("file");
             string? projectFile=command is not ("inspect" or "create" or "request")?ProjectPath():null;
@@ -95,7 +95,8 @@ public static class CommandLine
             var mapping=new Dictionary<string,string>{{"source","source"},{"workspace","workspace"},{"name","name"},{"key-exe","keyExe"},{"key","key"},{"target-locale","targetLocale"},{"source-locale","sourceLocale"},{"game-exe","gameExe"},{"mod-id","modId"},{"mod-protection","modProtection"},{"font","font"},{"output","output"}};
             foreach(var entry in mapping)if(options.TryGetValue("--"+entry.Key,out var value))data[entry.Value]=value;
             if(options.TryGetValue("--font-size",out var size)){if(!int.TryParse(size,out int number)||number<0||number>128)throw new ArgumentException("--font-size expects 0–128.");data["fontSize"]=number;}
-            if(command=="import")data["path"]=Required("input");
+            if(command is "import" or "import-all")data["path"]=Required("input");
+            if(command=="import-all"){data["encoding"]=Get("encoding","auto");data["delimiter"]=Get("delimiter","auto");data["clearEmpty"]=options.ContainsKey("--clear-empty");}
             if(command=="export")data["path"]=Required("output");
             if(command=="font"&&Get("font").Length>0)data["path"]=Get("font");
             if(command=="build"&&Get("output").Length>0)await engine.Dispatch("configure",Element(new{output=Get("output")}),cancel.Token);
@@ -117,6 +118,9 @@ public static class CommandLine
     extract    --project PATH                      提取词条 / Extract text
     status     --project PATH                      工程状态 / Project status
     import     --project PATH --input JSON_OR_CSV   导入译文 / Import translations
+    import-all --project PATH --input JSON_OR_CSV  整表译文导入 / Import all translations
+               [--encoding auto|utf-8|utf-16le|utf-16be|gb18030|windows-1252]
+               [--delimiter auto|comma|semicolon|tab] [--clear-empty]
     export     --project PATH --output JSON_OR_CSV  导出词表 / Export dictionary
     configure  --project PATH [--font PATH] [--font-size 0..128]
                [--target-locale zh_CN] [--source-locale auto]

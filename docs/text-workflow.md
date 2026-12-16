@@ -1,24 +1,31 @@
 # 文本交换与筛选 / Text exchange and filters
 
-## 中文
+[English](text-workflow.en.md) · [文档目录](index.zh-CN.md)
 
-文本页支持 JSON 与 UTF-8 CSV，默认导出全部有效词条；勾选“仅导出筛选结果”可保留当前条件和排序。导入空译文不会覆盖已有译文，同原文的冲突译文会阻止整次导入。
+## CSV 编辑与整表回填
 
-CSV 最少需要 original、translation 两列，也接受“原文、译文”。工具保留空格、逗号、引号和换行。完整列为 key、original、translation、context、confidence、sources、obsolete；sources 使用 JSON 字符串数组。表格软件请按文本列导入，避免改变日期、前导零或公式形字符串。
+1. 在文本页点击“导出 CSV UTF-8”。输出为带 BOM 的 UTF-8、逗号分隔及 CRLF 记录换行；单元格内的原始换行、引号与空格保留。
+2. 在 Excel、WPS 等表格软件中将原文列按文本格式读取，填写 translation／译文／翻译列。保留原文，避免日期转换、公式求值或前导零变化；建议另存为“CSV UTF-8”。
+3. 点击“导入全部文本”，或把文件拖到该按钮。按完整原文匹配整个工程，即使当前筛选只显示部分词条，也会导入文件中所有匹配的有效词条。
+4. 查看更新、未变化、空译文跳过、未匹配和过期数量。修改前自动保存备份；“撤销最近文本导入／迁移”恢复最近一次操作。
 
-筛选包括状态、字段范围、大小写、正则、反向匹配、来源格式、候选类型和长度；可排序及保存配置。筛选不删除候选。文本每页 50 条，图片每页 60 张，可输入页码跳转。
+默认跳过空译文，已有译文保留；勾选“空译文清空已有译文”时，文件中的空单元格会清空对应译文。未匹配原文和过期词条跳过。整表回填只修改译文，保留当前工程的 Key、Context、来源等信息；新增原文可使用“旧译文迁移与追加”。同一原文有不同译文时停止整次导入，不写入部分结果。格式提示仍可在“占位符待检查”中查看。
 
-按名称选择语言即可填写 Godot 区域代码，也可自定义。源语言 auto 表示未指定。字体预览加载实际文件，缺字检查依据当前译文；系统回退可能补齐预览缺字，因此仍需检查游戏内效果。
+CSV 最少包含 original 和 translation 两列，也接受 source／原文及译文／翻译／翻译列／target／translated。完整列为 key、original、translation、context、confidence、sources、obsolete；sources 是 JSON 字符串数组。JSON 词表同样支持整表回填。
 
-## English
+## 编码、分隔符与引号
 
-JSON and UTF-8 CSV are supported. Export all active terms or enable filtered export to retain the current query and ordering. Empty imported translations preserve existing text; conflicting translations for one source stop the import.
+“整表导入选项”提供编码和分隔符选择。自动识别支持 UTF-8、带 BOM 的 Unicode 文件、常见无 BOM UTF-16，以及中文 ANSI（GB18030／GBK）。自动识别先尝试 UTF-8，失败后尝试 GB18030；编码不确定时请选择原文件的实际编码，西文 ANSI 可选择 Windows-1252。结果会显示实际读取编码。
 
-CSV requires original and translation columns; Chinese aliases are accepted. Whitespace, commas, quotes and line breaks are preserved. Full columns are key, original, translation, context, confidence, sources and obsolete. Sources is a JSON string array. Import spreadsheet columns as text to preserve leading zeros, dates and formula-like strings.
+分隔符支持逗号、分号和制表符，以及表格软件的 sep= 声明。更改分隔符不会改变引号内的文本。编码问题和引号问题是独立的：文件已是 UTF-8，也可能因双引号未正确转义而出现格式错误。错误会显示具体行列；字段内的双引号必须写成两个双引号，含分隔符或换行的单元格必须由双引号包围。建议使用表格软件重新另存为 CSV UTF-8。
 
-Filter by status, field, case, regex, inverse match, source extension, candidate type and length. Sort and save presets without deleting candidates. Text pages contain 50 rows and image pages 60 items; page numbers can be entered directly.
+重新导出始终生成 CSV UTF-8。文件导入采用原文匹配，原文被表格软件改写时会列为未匹配，请检查原文列。
 
-Choose languages by name or enter a custom Godot locale. Source auto means unspecified. Font previews load the selected file; coverage checks use current translations. System fallback may fill preview gaps, so verify in-game rendering.
+## 筛选与语言
+
+默认导出全部有效词条；“仅导出筛选结果”保留当前条件和排序。筛选包括状态、字段、大小写、正则、反向匹配、来源格式、候选类型和长度；可排序及保存配置。筛选不删除候选。文本每页 50 条，图片每页 60 张，可输入页码跳转。
+
+按名称选择语言或填写 Godot 区域代码。源语言 auto 表示未指定。字体预览加载实际文件；缺字检查依据当前译文。
 
 ## 旧译文迁移与追加 / Reuse and append old translations
 

@@ -10,12 +10,14 @@ $tool = '.\GodotLocalizationExtractor.exe'
 & $tool create --source '.\sample\project.godot' --workspace '.\workspace'
 & $tool extract --project '.\workspace'
 & $tool export --project '.\workspace' --output '.\translations.csv'
-& $tool import --project '.\workspace' --input '.\translations.csv'
+& $tool import-all --project '.\workspace' --input '.\translations.csv'
 & $tool configure --project '.\workspace' --target-locale zh_CN --font '.\font.ttf'
 & $tool build --project '.\workspace' --output '.\patch'
 ```
 
 `--project` accepts a workspace directory or project.gloc.json. Quote paths containing spaces. Other commands: `status`, `font`, `scan-images`, `validate`. `--full-json` includes the full project. Results use stdout as JSON; progress and errors use stderr. Exit codes: 0 success, 1 operation error, 2 argument error, 130 cancellation. Ctrl+C cancels the active operation.
+
+`import-all` matches exact source text across the entire project, updating existing active translations with an undo backup. Empty cells are skipped unless `--clear-empty` is supplied. Options: `--encoding auto|utf-8|utf-16le|utf-16be|gb18030|windows-1252`, `--delimiter auto|comma|semicolon|tab`. JSON results report counts and the detected format. Legacy `import` still merges and appends dictionary entries.
 
 ## AI
 

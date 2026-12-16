@@ -155,7 +155,7 @@ internal sealed partial class MainWindow:Window
             {
                 string kind=Workbench.Get(a,"kind"),path="";
                 if(kind=="folder"){var dialog=new OpenFolderDialog{Title=english?"Choose folder":"选择文件夹"};if(dialog.ShowDialog(this)==true)path=dialog.FolderName;}
-                else if(kind is "save" or "save-csv"){bool csv=kind=="save-csv";var dialog=new SaveFileDialog{Title=english?"Save as":"另存为",InitialDirectory=Workbench.Get(a,"directory"),Filter=csv?(english?"CSV dictionary|*.csv":"CSV 词表|*.csv"):(english?"JSON dictionary|*.json":"JSON 词表|*.json"),FileName=csv?"translations.csv":"translations.json",AddExtension=true,DefaultExt=csv?".csv":".json"};if(dialog.ShowDialog(this)==true)path=dialog.FileName;}
+                else if(kind is "save" or "save-csv"){bool csv=kind=="save-csv";var dialog=new SaveFileDialog{Title=english?"Save as":"另存为",InitialDirectory=Workbench.Get(a,"directory"),Filter=csv?(english?"CSV UTF-8 dictionary|*.csv":"CSV UTF-8 词表|*.csv"):(english?"JSON dictionary|*.json":"JSON 词表|*.json"),FileName=csv?"translations.csv":"translations.json",AddExtension=true,DefaultExt=csv?".csv":".json"};if(dialog.ShowDialog(this)==true)path=dialog.FileName;}
                 else {var dialog=new OpenFileDialog{Title=english?"Choose file":"请选择文件",Filter=kind switch{"image-hdr"=>english?"HDR image|*.exr":"HDR 图片|*.exr","image"=>english?"PNG images|*.png":"PNG 图片|*.png","font"=>english?"Font files|*.ttf;*.otf;*.ttc":"字体文件|*.ttf;*.otf;*.ttc","project"=>english?"Localization project|*.gloc.json":"本地化工程|*.gloc.json","json"=>english?"Translation dictionary|*.json;*.csv|JSON dictionary|*.json|CSV dictionary|*.csv":"翻译词表|*.json;*.csv|JSON 词表|*.json|CSV 词表|*.csv","exe"=>english?"Game executable|*.exe":"游戏程序|*.exe",_=>english?"Godot resources|*.pck;*.exe;project.godot|All files|*.*":"Godot 游戏资源|*.pck;*.exe;project.godot|所有文件|*.*"}};if(dialog.ShowDialog(this)==true)path=dialog.FileName;}
                 Send(new{type="result",id,result=path});return;
             }
@@ -173,6 +173,7 @@ internal sealed partial class MainWindow:Window
         try
         {
             await Task.Delay(1000);int i=Array.IndexOf(args,"--smoke");string output=Path.GetFullPath(args[i+1]);Directory.CreateDirectory(output);
+            if(args.Contains("--smoke-csv")){await SmokeCsv(output);return;}
             if(args.Contains("--smoke-interaction")){await SmokeInteraction(output);return;}
             if(args.Contains("--smoke-ai")){await SmokeAi(output);return;}
             if(args.Contains("--smoke-upgrade")){await SmokeUpgrade(output);return;}

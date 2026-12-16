@@ -30,7 +30,7 @@ function bindTextTools(){
  document.querySelectorAll('[data-locale-preset]').forEach(el=>el.onchange=()=>{const input=document.getElementById(el.dataset.localePreset);if(el.value==='custom'){input.focus();input.select();}else input.value=el.value;});
  document.querySelector('.text-advanced')?.addEventListener('toggle',e=>state.filtersOpen=e.target.open);
  for(const key of ['field','confidence','extension','sort','minLength','maxLength','caseSensitive','regex','invert']){const el=document.getElementById('query-'+key);if(el)el.addEventListener(el.type==='number'?'input':'change',()=>{state.textQuery??={};state.textQuery[key]=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;queueTextQuery();});}
- bindMaintenance();bindPageJumps();ensureTextQuery();
+ bindMaintenance();bindTextImport();bindPageJumps();ensureTextQuery();
 }
 function pageJumpControl(kind,page,total){return `<label class="page-jump"><span>页码</span><input id="${kind}PageJump" data-page-jump="${kind}" type="number" min="1" max="${total}" step="1" value="${page+1}" aria-label="页码"><span>/ ${total}</span>${btn('跳转',kind==='image'?'image-jump':'jump')}</label>`;}
 function readPageJump(kind,total){const n=Number(input(kind+'PageJump'));if(!Number.isInteger(n))throw Error('请输入整数页码。');return Math.max(0,Math.min(total-1,n-1));}

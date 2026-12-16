@@ -106,3 +106,7 @@ I18n.extend({
  [/^关闭前保存失败：([\s\S]*)$/,(_,detail)=>'Saving before closing failed: '+I18n.to(detail,'en')],
  [/^Expected (\.\w+) image\.$/,'Expected $1 image.']
 ]);
+
+I18n.extend({'已恢复导入前的译文。':'Translations restored to their state before import.'});
+
+I18n.extend({},[[/^整表译文导入完成：更新 (\d+) 条，读取编码 (.+)。$/,(_,count,encoding)=>`Full translation import completed: ${count} updated; encoding ${encoding}.`]]);

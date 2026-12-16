@@ -73,6 +73,7 @@ try
     EncryptedPackTests.Run(root,Check);
     FontPreviewTests.Run(Check);
     TextWorkflowTests.Run(root,Check);
+    CsvImportTests.Run(root,Check);
     UpgradeTests.Run(root,Check);
     AiTests.Run(root,Check);
     CommandLineTests.Run(root,Check);

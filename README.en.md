@@ -20,12 +20,12 @@ The EXE includes .NET, GDRE, KeyDot and the UI. Components are extracted to a lo
 | --- | --- |
 | Inspect resources, extract and edit text, build patches | [Workflow](docs/guide.en.md) |
 | Models, translation, review, terminology and usage | [AI](docs/ai-translation.en.md) |
-| CSV, filters and translation reuse | [Text](docs/text-workflow.en.md) |
+| CSV UTF-8, full translation import and reuse | [Text](docs/text-workflow.en.md) |
 | Images and layers | [Images](docs/images.en.md) |
 | Resource keys and package protection | [Resources](docs/encrypted-resources.en.md) |
 | Scripts and batch processing | [CLI](docs/cli.en.md) |
 
-Start with a separate workspace. Select entries on the text page, send them to AI, configure a model, run a small batch, accept candidates and apply them back. File and folder fields support drag and drop. BBCode, placeholders, newlines and surrounding spaces are preserved.
+Start with a separate workspace. Export CSV UTF-8, edit the translation column in a spreadsheet, then use Import all text to apply translations across the entire project with undo. For AI, select entries on the text page, send them to AI, configure a model, run a small batch, accept candidates and apply them back. File and folder fields support drag and drop. BBCode, placeholders, newlines and surrounding spaces are preserved.
 
 Static extraction produces candidates. Runtime-generated strings, custom drawing and native extensions can require additional work. Review candidates and preview the finished patch.
 
