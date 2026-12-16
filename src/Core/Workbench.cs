@@ -120,13 +120,21 @@ public sealed class Workbench(string assets)
             case "export-image":return await ImageWorkspace.Export(Required(),Assets,Get(a,"id"),Get(a,"output"),ct,a.TryGetProperty("layer",out var exportLayer)?exportLayer.GetInt32():0);
             case "replace-image":return await ImageWorkspace.Replace(Required(),Assets,Get(a,"id"),Get(a,"path"),ct,a.TryGetProperty("layer",out var importLayer)?importLayer.GetInt32():0);
             case "clear-image":return ImageWorkspace.Clear(Required(),Get(a,"id"),a.TryGetProperty("layer",out var clearLayer)?clearLayer.GetInt32():null);
+            case "scan-audio":return await AudioWorkspace.Scan(Required(),Assets,ct,Log);
+            case "preview-audio":return await AudioWorkspace.Preview(Required(),Assets,Get(a,"id"),Get(a,"side")=="replacement",ct);
+            case "match-audio":return AudioWorkspace.Match(Required(),Get(a,"path"));
+            case "replace-audio":return await AudioWorkspace.Apply(Required(),Assets,[new(Get(a,"id"),Get(a,"path"))],ct,Log);
+            case "import-audio":return await AudioWorkspace.Apply(Required(),Assets,JsonSerializer.Deserialize<List<AudioAssignment>>(a.GetProperty("items"),Files.Json)??[],ct,Log);
+            case "clear-audio":return AudioWorkspace.Clear(Required(),Get(a,"id"));
+            case "enable-audio":return AudioWorkspace.Enable(Required(),Get(a,"id"),a.GetProperty("enabled").GetBoolean());
+            case "export-audio":return await AudioWorkspace.Export(Required(),Assets,a.GetProperty("ids").EnumerateArray().Select(i=>i.GetString()??"").ToArray(),Get(a,"output"),ct,Log);
             case "validate":return Validate(Required());
             case "build":return ModBuilder.Build(Required(),Assets,ct,Log);
             default:throw new ArgumentException("未知操作："+method);
         }
     }
     public static bool ValidLocale(string locale)=>Regex.IsMatch(locale,@"^[a-z]{2,3}(?:_[A-Z][a-z]{3})?(?:_(?:[A-Z]{2}|[0-9]{3}))?$");
-    public static object Validate(Project p)=>new{images=p.Images.Count(i=>i.HasReplacement),deploymentIssue=ModBuilder.DeploymentIssue(p),active=p.Terms.Count(t=>!t.Obsolete),translated=p.Terms.Count(t=>!t.Obsolete&&t.Translation.Length>0),untranslated=p.Terms.Count(t=>!t.Obsolete&&t.Translation.Length==0),obsolete=p.Terms.Count(t=>t.Obsolete),issues=p.Terms.Where(t=>!t.Obsolete).Select(t=>new{t.Key,t.Original,issues=TextExtractor.Issues(t)}).Where(t=>t.issues.Count>0).ToList(),font=File.Exists(p.Font),gameExe=File.Exists(p.GameExe),warnings=p.Warnings};
+    public static object Validate(Project p)=>new{audio=p.Audio.Count(i=>i.HasReplacement&&i.Enabled),images=p.Images.Count(i=>i.HasReplacement),deploymentIssue=ModBuilder.DeploymentIssue(p),active=p.Terms.Count(t=>!t.Obsolete),translated=p.Terms.Count(t=>!t.Obsolete&&t.Translation.Length>0),untranslated=p.Terms.Count(t=>!t.Obsolete&&t.Translation.Length==0),obsolete=p.Terms.Count(t=>t.Obsolete),issues=p.Terms.Where(t=>!t.Obsolete).Select(t=>new{t.Key,t.Original,issues=TextExtractor.Issues(t)}).Where(t=>t.issues.Count>0).ToList(),font=File.Exists(p.Font),gameExe=File.Exists(p.GameExe),warnings=p.Warnings};
     async Task<Project> Extract(CancellationToken ct)
     {
         var p=Required();var warnings=new List<string>();string run=Path.Combine(p.Workspace,"runs",DateTime.UtcNow.ToString("yyyyMMdd-HHmmss")+"-"+Guid.NewGuid().ToString("N")[..6]);Directory.CreateDirectory(run);

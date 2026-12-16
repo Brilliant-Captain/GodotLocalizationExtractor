@@ -80,6 +80,7 @@ try
     UpdateTests.Run(root,Check);
     DropInTests.Run(root,Check);
     ImageTests.Run(root,Check);
+    AudioTests.Run(root,Check);
     LayeredImageTests.Run(root,Check);
     PreviewDiagnosticsTests.Run(Check);
     Console.WriteLine($"RESULT: {count} tests passed");

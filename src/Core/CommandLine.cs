@@ -30,7 +30,7 @@ public static class CommandLine
             string allowed=command switch
             {
                 "inspect"=>"source key-exe key", "create"=>"source workspace name key-exe key",
-                "extract" or "status" or "validate" or "scan-images"=>"project",
+                "extract" or "status" or "validate" or "scan-images" or "scan-audio"=>"project",
                 "import"=>"project input", "import-all"=>"project input encoding delimiter clear-empty", "export"=>"project output",
                 "configure"=>"project font font-size target-locale source-locale game-exe output mod-id mod-protection",
                 "build"=>"project output", "font"=>"project font", "request"=>"file", "ai-request"=>"file",
@@ -43,7 +43,7 @@ public static class CommandLine
             string Required(string name)=>Get(name) is {Length:>0} value?value:throw new ArgumentException("Required option: --"+name);
             void Print(object? result)
             {
-                if(result is Project p&&!options.ContainsKey("--full-json"))result=new{project=p.ProjectFile,p.Name,p.EngineVersion,p.ResourceCount,p.ScannedFiles,active=p.Terms.Count(t=>!t.Obsolete),translated=p.Terms.Count(t=>!t.Obsolete&&t.Translation.Length>0),p.Warnings};
+                if(result is Project p&&!options.ContainsKey("--full-json"))result=new{project=p.ProjectFile,p.Name,p.EngineVersion,p.ResourceCount,p.ScannedFiles,audio=p.Audio.Count,audioReplacements=p.Audio.Count(i=>i.HasReplacement&&i.Enabled),active=p.Terms.Count(t=>!t.Obsolete),translated=p.Terms.Count(t=>!t.Obsolete&&t.Translation.Length>0),p.Warnings};
                 output.WriteLine(JsonSerializer.Serialize(result,Files.Json));
             }
             JsonElement Element(object value)=>JsonSerializer.SerializeToElement(value,Files.Json);
@@ -128,6 +128,7 @@ public static class CommandLine
                [--mod-protection none|loader-aes]
     font       --project PATH [--font PATH]         字体覆盖 / Font coverage
     scan-images --project PATH                     图片清单 / Image inventory
+    scan-audio --project PATH                      音频清单 / Audio inventory
     validate   --project PATH                      检查工程 / Check a project
     build      --project PATH [--output DIR]        生成补丁 / Build a patch
     request    --file FILE_OR_DASH                  JSON 请求 / JSON actions (stdin: -)

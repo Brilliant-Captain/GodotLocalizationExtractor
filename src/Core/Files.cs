@@ -93,6 +93,8 @@ public sealed class Project
     public int ScannedFiles { get; set; }
     public int ResourceCount { get; set; }
     public List<ImageAsset> Images { get; set; } = [];
+    public List<AudioAsset> Audio { get; set; } = [];
+    public DateTime? AudioScannedAt { get; set; }
     public List<Term> Terms { get; set; } = [];
     public List<string> Warnings { get; set; } = [];
     [JsonIgnore] public string ProjectFile => Path.Combine(Workspace, "project.gloc.json");

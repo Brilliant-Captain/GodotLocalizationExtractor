@@ -20,7 +20,7 @@ internal static class Program
             if(CommandLine.Handles(args))return CommandLine.Run(args,cache=>Bundle.Ensure(cache)).GetAwaiter().GetResult();
             int ai=Array.IndexOf(args,"--assets"),ci=Array.IndexOf(args,"--cache-root");
             string assets=ai>=0?Path.GetFullPath(args[ai+1]):Bundle.Ensure(ci>=0?args[ci+1]:null);
-            if(args.Contains("--bundle-check")){Console.WriteLine(JsonSerializer.Serialize(new{root=assets,version=typeof(Workbench).Assembly.GetName().Version!.ToString(3),web=File.Exists(Path.Combine(assets,"web","index.html")),gdre=File.Exists(Path.Combine(assets,"vendor","gdre","gdre_tools.exe")),images=File.Exists(Path.Combine(assets,"runtime","image_tools.gd")),deploymentMode="drop-in"},Files.Json));return 0;}
+            if(args.Contains("--bundle-check")){Console.WriteLine(JsonSerializer.Serialize(new{root=assets,version=typeof(Workbench).Assembly.GetName().Version!.ToString(3),web=File.Exists(Path.Combine(assets,"web","index.html")),gdre=File.Exists(Path.Combine(assets,"vendor","gdre","gdre_tools.exe")),images=File.Exists(Path.Combine(assets,"runtime","image_tools.gd")),audio=File.Exists(Path.Combine(assets,"runtime","audio_tools.gd")),deploymentMode="drop-in"},Files.Json));return 0;}
             if(args.Contains("--ai-request"))return GodotLocalization.Ai.AiActions.Cli(["--ai-request",args[Array.IndexOf(args,"--ai-request")+1]]);
             if(args.Contains("--request"))
             {
@@ -31,7 +31,7 @@ internal static class Program
                 {
                     var result=engine.Dispatch(action.GetProperty("method").GetString()!,action.GetProperty("args")).GetAwaiter().GetResult();
                     object? printable=result;
-                    if(result is Project project&&!args.Contains("--full-json"))printable=new{project=project.ProjectFile,project.Name,project.EngineVersion,project.PackVersion,project.ResourceCount,project.ScannedFiles,active=project.Terms.Count(t=>!t.Obsolete),translated=project.Terms.Count(t=>!t.Obsolete&&t.Translation.Length>0),project.Warnings};
+                    if(result is Project project&&!args.Contains("--full-json"))printable=new{project=project.ProjectFile,project.Name,project.EngineVersion,project.PackVersion,project.ResourceCount,project.ScannedFiles,audio=project.Audio.Count,audioReplacements=project.Audio.Count(i=>i.HasReplacement&&i.Enabled),active=project.Terms.Count(t=>!t.Obsolete),translated=project.Terms.Count(t=>!t.Obsolete&&t.Translation.Length>0),project.Warnings};
                     Console.WriteLine(JsonSerializer.Serialize(printable,Files.Json));
                 }return 0;
             }
@@ -156,7 +156,7 @@ internal sealed partial class MainWindow:Window
                 string kind=Workbench.Get(a,"kind"),path="";
                 if(kind=="folder"){var dialog=new OpenFolderDialog{Title=english?"Choose folder":"选择文件夹"};if(dialog.ShowDialog(this)==true)path=dialog.FolderName;}
                 else if(kind is "save" or "save-csv"){bool csv=kind=="save-csv";var dialog=new SaveFileDialog{Title=english?"Save as":"另存为",InitialDirectory=Workbench.Get(a,"directory"),Filter=csv?(english?"CSV UTF-8 dictionary|*.csv":"CSV UTF-8 词表|*.csv"):(english?"JSON dictionary|*.json":"JSON 词表|*.json"),FileName=csv?"translations.csv":"translations.json",AddExtension=true,DefaultExt=csv?".csv":".json"};if(dialog.ShowDialog(this)==true)path=dialog.FileName;}
-                else {var dialog=new OpenFileDialog{Title=english?"Choose file":"请选择文件",Filter=kind switch{"image-hdr"=>english?"HDR image|*.exr":"HDR 图片|*.exr","image"=>english?"PNG images|*.png":"PNG 图片|*.png","font"=>english?"Font files|*.ttf;*.otf;*.ttc":"字体文件|*.ttf;*.otf;*.ttc","project"=>english?"Localization project|*.gloc.json":"本地化工程|*.gloc.json","json"=>english?"Translation dictionary|*.json;*.csv|JSON dictionary|*.json|CSV dictionary|*.csv":"翻译词表|*.json;*.csv|JSON 词表|*.json|CSV 词表|*.csv","exe"=>english?"Game executable|*.exe":"游戏程序|*.exe",_=>english?"Godot resources|*.pck;*.exe;project.godot|All files|*.*":"Godot 游戏资源|*.pck;*.exe;project.godot|所有文件|*.*"}};if(dialog.ShowDialog(this)==true)path=dialog.FileName;}
+                else {var dialog=new OpenFileDialog{Title=english?"Choose file":"请选择文件",Filter=kind switch{"audio"=>english?"Audio files|*.wav;*.ogg;*.mp3":"音频文件|*.wav;*.ogg;*.mp3","image-hdr"=>english?"HDR image|*.exr":"HDR 图片|*.exr","image"=>english?"PNG images|*.png":"PNG 图片|*.png","font"=>english?"Font files|*.ttf;*.otf;*.ttc":"字体文件|*.ttf;*.otf;*.ttc","project"=>english?"Localization project|*.gloc.json":"本地化工程|*.gloc.json","json"=>english?"Translation dictionary|*.json;*.csv|JSON dictionary|*.json|CSV dictionary|*.csv":"翻译词表|*.json;*.csv|JSON 词表|*.json|CSV 词表|*.csv","exe"=>english?"Game executable|*.exe":"游戏程序|*.exe",_=>english?"Godot resources|*.pck;*.exe;project.godot|All files|*.*":"Godot 游戏资源|*.pck;*.exe;project.godot|所有文件|*.*"}};if(dialog.ShowDialog(this)==true)path=dialog.FileName;}
                 Send(new{type="result",id,result=path});return;
             }
             if(method=="reveal"){string path=Path.GetFullPath(Workbench.Get(a,"path"));if(!Directory.Exists(path))throw new DirectoryNotFoundException("目录不存在。");Process.Start(new ProcessStartInfo("explorer.exe"){ArgumentList={path},UseShellExecute=false});Send(new{type="result",id,result=true});return;}
@@ -175,6 +175,7 @@ internal sealed partial class MainWindow:Window
             await Task.Delay(1000);int i=Array.IndexOf(args,"--smoke");string output=Path.GetFullPath(args[i+1]);Directory.CreateDirectory(output);
             if(args.Contains("--smoke-csv")){await SmokeCsv(output);return;}
             if(args.Contains("--smoke-interaction")){await SmokeInteraction(output);return;}
+            if(args.Contains("--smoke-audio")){await SmokeAudio(output);return;}
             if(args.Contains("--smoke-ai")){await SmokeAi(output);return;}
             if(args.Contains("--smoke-upgrade")){await SmokeUpgrade(output);return;}
             if(args.Contains("--smoke-layers")){await SmokeLayers(output);return;}

@@ -5,6 +5,10 @@ func _enter_tree():
     if not ProjectSettings.load_resource_pack(folder + "/translation.pck", true):
         push_error("[GLOC] Translation pack failed to load")
         return
+    if ResourceLoader.exists("res://__MOUNT__/audio_runtime.gd"):
+        var audio_runtime = load("res://__MOUNT__/audio_runtime.gd").new()
+        audio_runtime.name = "GlocAudio"
+        add_child(audio_runtime)
     if ResourceLoader.exists("res://__MOUNT__/images_runtime.gd"):
         var image_runtime = load("res://__MOUNT__/images_runtime.gd").new()
         image_runtime.name = "GlocImages"

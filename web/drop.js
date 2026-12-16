@@ -1,6 +1,8 @@
 'use strict';
 async function applyDrop(result){
  const path=result.path;
+ if(result.target==='audio'){await audioAccept(path);return;}
+ if(result.target==='audio-folder'){state.audioMatches=await rpc('match-audio',{path});return;}
  switch(result.target){
   case 'keyExe':state.form.keyExe=path;resetAesTools();break;
   case 'migration':migration.path=path;migration.preview=null;migration.notice='';break;
@@ -45,7 +47,7 @@ async function applyDrop(result){
 })();
 
 function bindPathDrops(){
- const targets={open:'project','source-folder':'source',import:'dictionary','import-all':'dictionary','maint-browse':'migration','image-import':selectedImage()?.isHdr?'image-hdr':'image','image-export':'image-output',export:'export','export-csv':'export-csv','maint-export':'changes'};
+ const targets={'audio-import':'audio','audio-folder':'audio-folder',open:'project','source-folder':'source',import:'dictionary','import-all':'dictionary','maint-browse':'migration','image-import':selectedImage()?.isHdr?'image-hdr':'image','image-export':'image-output',export:'export','export-csv':'export-csv','maint-export':'changes'};
  for(const [action,target] of Object.entries(targets))document.querySelectorAll('[data-action="'+action+'"]').forEach(el=>el.dataset.dropTarget=target);
  document.querySelectorAll('[data-pick]').forEach(el=>el.dataset.dropTarget=el.dataset.pick);
 }

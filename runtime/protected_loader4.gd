@@ -30,6 +30,10 @@ func _enter_tree():
         push_error("[GLOC] Decrypted translation pack failed to mount")
         _remove_cache()
         return
+    if ResourceLoader.exists("res://__MOUNT__/audio_runtime.gd"):
+        var audio_runtime = load("res://__MOUNT__/audio_runtime.gd").new()
+        audio_runtime.name = "GlocAudio"
+        add_child(audio_runtime)
     if ResourceLoader.exists("res://__MOUNT__/images_runtime.gd"):
         var image_runtime = load("res://__MOUNT__/images_runtime.gd").new()
         image_runtime.name = "GlocImages"

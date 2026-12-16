@@ -35,6 +35,12 @@ public static class PathDrops
             if(!extensions.Contains(System.IO.Path.GetExtension(path).ToLowerInvariant()))throw new IOException("Unsupported file type for this field.");
             return new(target,path);
         }
+        if(target=="audio-folder"){if(!directory)throw new IOException("Choose the replacement audio folder.");return new(target,path);}
+        if(target=="audio"){
+            if(directory)path=OneFile(f=>new[]{".wav",".ogg",".mp3"}.Contains(System.IO.Path.GetExtension(f).ToLowerInvariant()));
+            if(!new[]{".wav",".ogg",".mp3"}.Contains(System.IO.Path.GetExtension(path).ToLowerInvariant()))throw new IOException("Choose WAV, OGG or MP3 audio up to 128 MiB.");
+            return new(target,path);
+        }
         if(target=="keyExe")return Resolve(path,"gameExe") with {Target=target};
         if(target=="migration")return Resolve(path,"dictionary") with {Target=target};
         if(target is "image" or "image-hdr"){

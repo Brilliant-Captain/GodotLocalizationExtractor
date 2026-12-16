@@ -6,6 +6,7 @@
 |---|---|---|---|
 | GDRE Tools | GDScript／二进制资源恢复 | 2.7.4，官方 GDRETools/gdsdecomp Release | MIT；包含 Godot 及其第三方库 |
 | Godot Engine | GDRE 运行环境与资源格式参考 | GDRE 官方构建内含；运行脚本使用用户游戏自己的运行时 | MIT，第三方清单见版权文件 |
+| OggVorbisEncoder | 内置 OGG Vorbis 编码 | NuGet 1.2.2，SteveLillis/.NET-Ogg-Vorbis-Encoder | MIT；licenses/OggVorbisEncoder-LICENSE.txt |
 | Microsoft.Web.WebView2 | Windows 本地 WebView2 界面宿主 | NuGet 1.0.4370.26 | Microsoft WebView2 SDK 分发许可 |
 | Microsoft .NET 9 / WPF | 自包含 Windows 桌面运行时 | 构建 SDK 对应运行包 | MIT 及对应第三方声明 |
 
