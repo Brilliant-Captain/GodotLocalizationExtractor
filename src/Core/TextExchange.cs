@@ -96,7 +96,7 @@ public static class TextExchange
             declared=firstLine[4];int skip=firstBreak<0?text.Length:firstBreak+(text[firstBreak]=='\r'&&firstBreak+1<text.Length&&text[firstBreak+1]=='\n'?2:1);text=text[skip..];firstPhysicalLine=2;
         }
         char separator=delimiter.ToLowerInvariant() switch{"comma" or ","=>',',"semicolon" or ";"=>';',"tab"=> '\t',"auto"=>declared??DetectDelimiter(text),_=>throw new InvalidDataException("CSV 分隔符选项无效。 / Invalid CSV delimiter option.")};
-        return new(Parse(text,separator,firstPhysicalLine).ToList(),selected,separator switch{';'=>"semicolon",'\t'=>"tab",_=>"comma"});
+        return new(Parse(text,separator,firstPhysicalLine,literalQuotes:true).ToList(),selected,separator switch{';'=>"semicolon",'\t'=>"tab",_=>"comma"});
     }
     static char DetectDelimiter(string text)
     {
@@ -108,7 +108,7 @@ public static class TextExchange
         return counts.OrderByDescending(pair=>pair.Value).First().Key;
     }
     // Delimiters inside quoted fields are literal. Only padding outside quotes is ignored.
-    public static IEnumerable<List<string>> Parse(string text,char delimiter=',',int firstLine=1)
+    public static IEnumerable<List<string>> Parse(string text,char delimiter=',',int firstLine=1,bool literalQuotes=false)
     {
         if(delimiter is not (',' or ';' or '\t'))throw new ArgumentException("Invalid CSV delimiter.");
         var row=new List<string>();var field=new StringBuilder();bool quoted=false,closed=false,started=false;
@@ -127,9 +127,14 @@ public static class TextExchange
                 row.Add(field.ToString());field.Clear();closed=false;started=false;
                 if(c!=delimiter){if(c=='\r'&&i+1<text.Length&&text[i+1]=='\n')i++;line++;column=0;yield return row;row=[];}continue;
             }
-            if(closed){if(c is ' ' or '\t')continue;throw Error("引号后有多余字符，请检查分隔符或将单元格内的双引号写成两个双引号。","Unexpected text after a closing quote; check the delimiter and double embedded quotes.");}
+            if(closed){if(c is ' ' or '\t')continue;throw Error("结束引号后有多余字符，请检查分隔符和双引号转义；这不是 BOM 编码错误。","Unexpected text after a closing quote; check the delimiter and double embedded quotes. This is not a BOM encoding error.");}
             if(c=='"'){
-                if(started&&field.ToString().Any(ch=>ch is not (' ' or '\t')))throw Error("双引号出现在未加引号的字段中，请用表格软件重新另存为 CSV UTF-8。","Quote inside an unquoted field; re-save as CSV UTF-8 using a spreadsheet editor.");
+                if(started&&field.ToString().Any(ch=>ch is not (' ' or '\t'))){
+                    // Spreadsheet writers may leave JSON or dialogue quotes inside unquoted fields.
+                    // A quote only opens a CSV wrapper at the beginning of a field.
+                    if(literalQuotes){field.Append(c);continue;}
+                    throw Error("字段中的双引号需要按 CSV 规则包围或转义；这不是 BOM 编码错误。","Quote inside an unquoted field; wrap or escape the field. This is not a BOM encoding error.");
+                }
                 field.Clear();quoted=true;started=true;
             }else{started=true;field.Append(c);}
         }

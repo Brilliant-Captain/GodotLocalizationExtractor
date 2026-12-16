@@ -7,7 +7,7 @@
 1. Choose **Export CSV UTF-8**. Output uses UTF-8 with a BOM, comma separators and CRLF record endings. Original whitespace, quotes and multiline cell contents are retained.
 2. Read source columns as text in Excel, WPS or another spreadsheet editor. Fill the translation column and save as CSV UTF-8. Preserve the source text and avoid date conversion, formula evaluation or changes to leading zeros.
 3. Choose **Import all text**, or drop the file on that button. Every matching active entry in the project is processed, regardless of the current filter or page.
-4. Inspect updated, unchanged, empty-skipped, unmatched and obsolete counts. Imports save a backup; **Undo last text import / transfer** restores the previous state.
+4. Review the dedicated result card above the entry list. Expand Import details for counts and file format. Empty or unmatched imports explain why no translations changed. Imports save a backup; Undo restores the last change. Dismiss the card when finished.
 
 Empty translations preserve existing text by default. The explicit clear-empty option clears corresponding translations. Unmatched and obsolete entries are skipped. Only translations change; keys, contexts and source metadata remain intact. Conflicting duplicate translations abort the whole import. Use the placeholder-issues filter to inspect imported formatting warnings. To add new source entries, use the reuse/append workflow.
 
@@ -17,7 +17,7 @@ CSV requires original and translation columns; source, Chinese source/translatio
 
 Full import options include automatic or explicit encoding and delimiter selection. Automatic decoding recognizes UTF-8, BOM-marked Unicode, common BOM-less UTF-16, and Chinese ANSI using GB18030/GBK. It tries UTF-8 first, then GB18030. Choose the actual encoding when uncertain; Western ANSI uses Windows-1252. The import result displays the selected encoding.
 
-Comma, semicolon and tab separators and spreadsheet sep= declarations are supported. Delimiters inside quoted cells remain text. Encoding and quoting errors are separate problems: even UTF-8 files may contain broken quoting. Diagnostics identify the physical line and column. Double embedded quotes and enclose cells containing delimiters or newlines in quotes, or save the file again with a spreadsheet editor. Exports always use CSV UTF-8.
+Comma, semicolon and tab separators and spreadsheet sep= declarations are supported. Delimiters inside quoted cells remain text. Encoding and quoting errors are separate problems: even UTF-8 files may contain broken quoting. Diagnostics identify the physical line and column. Literal quotes in unquoted fields are supported, including single-item JSON arrays in sources. Delimiters still separate unquoted fields, so cells containing delimiters or newlines need enclosing quotes, and quotes inside an enclosed field must be doubled. Shifted columns, unclosed wrappers and invalid source arrays remain errors. Changing the BOM does not fix these structural problems. Exports always use CSV UTF-8.
 
 ## Filters and reuse
 

@@ -26,3 +26,19 @@
 .content[data-current-page="ai"] #view{overflow:hidden;padding-bottom:0}#ai-frame{display:block;width:100%;height:100%;border:0;background:#f4f6f8}
 
 .update-panel{padding:16px 0;border-top:1px solid #dce3ea}.update-panel p{overflow-wrap:anywhere}.update-panel progress{width:100%}.update-panel pre{white-space:pre-wrap;max-height:220px;overflow:auto;font:inherit}.update-available::after{content:"●";color:#2979ff;margin-left:6px}
+
+/* Import feedback is separate from toolbar controls and remains compact until expanded. */
+.import-feedback{flex:0 0 auto;margin:0 0 14px;border:1px solid #d8e3ec;border-radius:8px;background:#f8fbfe;overflow:hidden;font-size:12px;color:#42556a}
+.import-feedback.is-success{border-color:#cce0d7;background:#f5faf7}.import-feedback.is-warning{border-color:#e9d9b7;background:#fffbf2}
+.import-feedback-main{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;min-width:0}
+.import-feedback-icon{display:flex;align-items:center;justify-content:center;flex:0 0 26px;height:26px;border-radius:50%;background:#eaf1f7;color:#3979a8}
+.import-feedback-icon svg{width:15px;height:15px}.is-success .import-feedback-icon{background:#e2f0e8;color:#39745a}.is-warning .import-feedback-icon{background:#f6ebce;color:#967020}
+.import-feedback-copy{flex:1;min-width:0;padding-top:3px}.import-feedback-copy strong{display:block;font-size:13px;font-weight:600;line-height:20px}
+.import-feedback-copy p{margin:3px 0 0;color:#6b7786;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.import-feedback-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}.import-feedback-actions button{min-height:28px;font-size:11px;padding:4px 9px;background:transparent}
+.import-feedback-actions .import-feedback-dismiss{width:28px;height:28px;padding:5px;border-color:transparent;color:#7a8794}
+.import-feedback-details{padding:0 14px 10px 51px}.import-feedback-details summary{cursor:pointer;display:list-item;font-size:11px;color:#60768c;list-style-position:inside;line-height:20px;width:fit-content}
+.import-feedback-details[open]{border-top:1px solid #e1e6e9;padding:9px 14px 12px 51px}.import-feedback-statistics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:10px;max-width:680px}
+.import-feedback-statistics div{display:flex;flex-direction:column;gap:4px}.import-feedback-statistics span{font-size:11px;color:#748292}.import-feedback-statistics strong{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.import-feedback-format{font-size:11px;color:#748292;margin:12px 0 0}.workbench-options #query-message:empty{display:none}
+@media(max-width:1100px){.import-feedback-main{padding:10px 12px}.import-feedback-details,.import-feedback-details[open]{padding-left:49px}.import-feedback-statistics{gap:8px}.import-feedback-copy p{font-size:11px}}

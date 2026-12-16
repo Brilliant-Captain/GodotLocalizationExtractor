@@ -29,18 +29,35 @@ internal sealed partial class MainWindow
             await Wait("textImport.report?.updated===2&&!state.busy");
             await Check("native drop imports beyond filter and current page","state.project.terms[120].translation==='跨页译文'&&state.project.terms[1].translation==='Old 1'&&state.search==='Line 0'&&textImport.report.encoding==='gb18030'&&textImport.report.delimiter==='semicolon'");
             await Check("import summary and undo visible","!!document.querySelector('#text-import-result')&&!!document.querySelector('[data-action=import-undo]')");
+            await Check("feedback is outside the options toolbar","!document.querySelector('.workbench-options #text-import-result')&&document.querySelector('#text-import-result').parentElement.classList.contains('text-workspace')");
+            await Check("detailed counts are initially collapsed","!document.querySelector('#text-import-details').open&&document.querySelector('#text-import-result').getBoundingClientRect().height<150");
+            await Eval("document.querySelector('#text-import-details').open=true");await Check("counts can be expanded","document.querySelector('.import-feedback-statistics').getBoundingClientRect().height>0");
+            await Eval("document.querySelector('#text-import-details').open=false");
+
             await Eval("document.querySelector('[data-action=import-undo]').click()");await Wait("!state.busy&&state.project.terms[120].translation==='Old 120'");
             await Eval("document.querySelector('#import-clear-empty').checked=true;document.querySelector('#import-clear-empty').dispatchEvent(new Event('change'));window.importReady=false;run(async()=>{await importAllText("+Q(incoming)+");window.importReady=true;})");await Wait("window.importReady&&!state.busy");
             await Check("optional clear-empty applies explicitly","state.project.terms[1].translation===''");
-            File.WriteAllText(incoming,"original,translation\nLine 0,broken\"quote\n",new UTF8Encoding(true));
+            File.WriteAllText(incoming,"original,translation\nLine 0,\"broken\"quote\n",new UTF8Encoding(true));
             await Eval("window.importReady=false;run(async()=>{try{await importAllText("+Q(incoming)+");}finally{window.importReady=true;}})");await Wait("window.importReady&&!state.busy&&!!state.error");
             await Check("quote error preserves all prior translations","state.project.terms[0].translation==='你好'&&state.error.includes('line 2')");
+
+            File.WriteAllText(incoming,"original,translation,sources\nLine 2,,[\"ui.csv:3\"]\n",new UTF8Encoding(true));
+            await Eval("textImport.clearEmpty=false;window.emptyReady=false;run(async()=>{await importAllText("+Q(incoming)+");window.emptyReady=true;})");await Wait("window.emptyReady&&!state.busy");
+            await Check("empty import reports no translations instead of success","textImport.report.updated===0&&document.querySelector('#text-import-result').textContent.includes('没有导入译文')&&!document.querySelector('#text-import-result').textContent.includes('已导入全部文本')");
+            await Eval("state.error='CSV 第 2 行、第 17 列：结束引号后有多余字符；这不是 BOM 编码错误。 / CSV line 2, column 17: Unexpected text after a closing quote. This is not a BOM encoding error.'");
             foreach(string language in new[]{"en","zh-CN"}){
                 await Eval("I18n.set("+Q(language)+");render()");await Task.Delay(80);
                 await Check("CSV error uses active language "+language,language=="en"?"document.querySelector('#error-area').textContent.includes('CSV line 2')&&!/[一-鿿]/.test(document.querySelector('#error-area').textContent)":"document.querySelector('#error-area').textContent.includes('CSV 第 2 行')&&!document.querySelector('#error-area').textContent.includes('CSV line')");
                 await Check("import options follow language "+language,"document.querySelector('[data-action=import-all]').textContent.includes("+Q(language=="en"?"Import all text":"导入全部文本")+")");
                 foreach(int width in new[]{1020,1320}){Width=width;await Task.Delay(80);await Check("text page fits "+language+" "+width,"document.documentElement.scrollWidth<=innerWidth");}
             }
+            if(args.Contains("--capture-csv")){
+                await Eval("I18n.set('zh-CN');state.error='';render()");Width=1320;Height=900;await Task.Delay(150);
+                using(var image=File.Create(Path.Combine(output,"csv-empty-feedback.png")))await browser.CoreWebView2.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Png,image);
+                await Eval("textImport.report={...textImport.report,updated:12,matched:120,unchanged:100,emptySkipped:8,unmatched:0,obsoleteSkipped:0,total:120};render()");await Task.Delay(100);
+                using(var image=File.Create(Path.Combine(output,"csv-success-feedback.png")))await browser.CoreWebView2.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Png,image);
+            }
+            await Eval("document.querySelector('[data-action=import-dismiss]').click()");await Check("feedback is dismissible","!document.querySelector('#text-import-result')");
         }
         catch(Exception error){checks.Add(new{name="CSV UI",pass=false,error=error.ToString()});}
         finally{Files.Save(Path.Combine(output,"csv-ui.json"),checks);allowClose=true;Close();}

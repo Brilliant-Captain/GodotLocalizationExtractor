@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
-if exist "release\v0.4.2\GodotLocalizationExtractor.exe" (
-  start "" "release\v0.4.2\GodotLocalizationExtractor.exe"
+if exist "release\v0.4.3\GodotLocalizationExtractor.exe" (
+  start "" "release\v0.4.3\GodotLocalizationExtractor.exe"
 ) else (
   echo Please run tools\build.ps1 first.
   pause

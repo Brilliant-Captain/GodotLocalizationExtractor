@@ -17,7 +17,7 @@ internal static class TextWorkflowTests
         Files.Write(csv,"译文,原文,键\n你好,Hello,0001\n");check(TextExchange.Read(csv).Single().Key=="0001","CSV reordered Chinese column aliases and leading zero keys");
         Files.Write(csv,"original,translation\nHello,\nHello,你好\n");check(TextExchange.Read(csv).Single().Translation=="你好","CSV duplicate blank and filled translation merge");
         Files.Write(csv,"original,translation\nHello,你好\nHello,您好\n");Reject(()=>TextExchange.Read(csv),"CSV conflicting duplicates rejected");
-        foreach(var bad in new[]{"original,translation\n\"unterminated,x","original,translation\na,b,c","original,original,translation\na,b,c","key,value\na,b","original,translation\na\"b,c","original,translation\n\"a\"b,c"}){Files.Write(csv,bad);Reject(()=>TextExchange.Read(csv),"CSV malformed input rejected");}
+        foreach(var bad in new[]{"original,translation\n\"unterminated,x","original,translation\na,b,c","original,original,translation\na,b,c","key,value\na,b","original,translation\n\"a\"b,c"}){Files.Write(csv,bad);Reject(()=>TextExchange.Read(csv),"CSV malformed input rejected");}
         Files.Write(csv,"original,translation\n,Translation");Reject(()=>TextExchange.Read(csv),"CSV nonempty translation without source rejected");
         File.WriteAllBytes(csv,[0xFF,0xFE,0xFD]);Reject(()=>TextExchange.Read(csv),"CSV invalid UTF-8 rejected with a useful message");
         string legacy=Path.Combine(dir,"legacy.json");Files.Write(legacy,"[{\"original\":\"Legacy\",\"translation\":\"Text\",\"key\":null,\"context\":null,\"sources\":[null]}]");var normalized=TextExchange.Read(legacy);check(normalized[0].Context==""&&normalized[0].Sources.Count==0&&normalized[0].Key.Length>0,"legacy JSON null metadata normalized");
